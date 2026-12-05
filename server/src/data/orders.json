@@ -1,0 +1,46 @@
+[
+  {
+    "id": "1796469841047",
+    "userId": "1796467449112",
+    "items": [
+      {
+        "productId": "1",
+        "productName": "Classic White T-Shirt",
+        "price": 799,
+        "quantity": 2
+      },
+      {
+        "productId": "3",
+        "productName": "Running Sneakers",
+        "price": 3299,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 4897,
+    "deliveryAddress": "New Delhi, India",
+    "status": "Placed",
+    "createdAt": "2026-12-05T11:24:01.047Z"
+  },
+  {
+    "id": "1796471046315",
+    "userId": "1796467449112",
+    "items": [
+      {
+        "productId": "1",
+        "productName": "Classic White T-Shirt",
+        "price": 799,
+        "quantity": 2
+      },
+      {
+        "productId": "3",
+        "productName": "Running Sneakers",
+        "price": 3299,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 4897,
+    "deliveryAddress": "New Delhi, India",
+    "status": "Placed",
+    "createdAt": "2026-12-05T11:44:06.315Z"
+  }
+]

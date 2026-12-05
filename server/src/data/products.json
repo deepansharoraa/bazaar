@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "name": "Classic White T-Shirt",
+    "description": "A comfortable everyday cotton t-shirt with a clean, minimal design.",
+    "price": 799,
+    "category": "Clothing",
+    "image": "https://placehold.co/600x600?text=White+Tshirt",
+    "rating": 4.5,
+    "stock": 23
+  },
+  {
+    "id": "2",
+    "name": "Casual Denim Jacket",
+    "description": "A versatile denim jacket suitable for everyday casual wear.",
+    "price": 2499,
+    "category": "Clothing",
+    "image": "https://placehold.co/600x600?text=Denim+Jacket",
+    "rating": 4.7,
+    "stock": 12
+  },
+  {
+    "id": "3",
+    "name": "Running Sneakers",
+    "description": "Lightweight sneakers designed for comfort and daily activities.",
+    "price": 3299,
+    "category": "Footwear",
+    "image": "https://placehold.co/600x600?text=Sneakers",
+    "rating": 4.6,
+    "stock": 17
+  },
+  {
+    "id": "4",
+    "name": "Leather Wallet",
+    "description": "A compact wallet with multiple compartments for everyday essentials.",
+    "price": 1199,
+    "category": "Accessories",
+    "image": "https://placehold.co/600x600?text=Wallet",
+    "rating": 4.3,
+    "stock": 30
+  },
+  {
+    "id": "5",
+    "name": "Classic Backpack",
+    "description": "A spacious everyday backpack suitable for college, work and travel.",
+    "price": 1899,
+    "category": "Bags",
+    "image": "https://placehold.co/600x600?text=Backpack",
+    "rating": 4.4,
+    "stock": 15
+  },
+  {
+    "id": "6",
+    "name": "Analog Wrist Watch",
+    "description": "A minimalist wristwatch with a classic dial and adjustable strap.",
+    "price": 2799,
+    "category": "Accessories",
+    "image": "https://placehold.co/600x600?text=Watch",
+    "rating": 4.8,
+    "stock": 10
+  },
+  {
+    "id": "7",
+    "name": "Wireless Headphones",
+    "description": "Comfortable wireless headphones with clear audio and long battery life.",
+    "price": 3999,
+    "category": "Lifestyle",
+    "image": "https://placehold.co/600x600?text=Headphones",
+    "rating": 4.6,
+    "stock": 20
+  },
+  {
+    "id": "8",
+    "name": "Ceramic Coffee Mug",
+    "description": "A durable ceramic mug perfect for your everyday coffee or tea.",
+    "price": 499,
+    "category": "Lifestyle",
+    "image": "https://placehold.co/600x600?text=Coffee+Mug",
+    "rating": 4.2,
+    "stock": 40
+  }
+]

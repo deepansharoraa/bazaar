@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1796392448042",
+    "fullName": "Test User",
+    "email": "test@example.com",
+    "password": "$2b$10$mgGP8Dt8qwb8zuhKtrzlXefjIdqw1lp8d6UPiERqW9W5.WWLX7p6q",
+    "phoneNumber": "9876543210",
+    "address": "Delhi, India"
+  },
+  {
+    "id": "1796467449112",
+    "fullName": "Rahul Sharma",
+    "email": "rahul@example.com",
+    "password": "$2b$10$X9P6LBjtt0lUhBF4lq/xduqwMCJCtXhDUwDke5tEnsa87EVnIXPZG",
+    "phoneNumber": "9876543210",
+    "address": "New Delhi, India"
+  }
+]
