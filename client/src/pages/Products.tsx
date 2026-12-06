@@ -46,7 +46,7 @@ export default function Products() {
                 if (maxPrice) params.append("maxPrice", maxPrice);
 
                 const response = await fetch(
-                    `${API_URL}/products?${params.toString()}`
+                    `${API_URL}/api/products?${params.toString()}`
                 );
 
                 if (!response.ok) {
