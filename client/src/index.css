@@ -1,1 +1,27 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: Inter, system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}

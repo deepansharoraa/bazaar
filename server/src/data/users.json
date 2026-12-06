@@ -14,5 +14,45 @@
     "password": "$2b$10$X9P6LBjtt0lUhBF4lq/xduqwMCJCtXhDUwDke5tEnsa87EVnIXPZG",
     "phoneNumber": "9876543210",
     "address": "New Delhi, India"
+  },
+  {
+    "id": "1796537802380",
+    "fullName": "Test User",
+    "email": "testuser@example.com",
+    "password": "$2b$10$dLxosN7CWlJ16ttaXX7GleifPQlHsymalt4mne3ocBkJJmZP8fU7S",
+    "phoneNumber": "9876543210",
+    "address": "Delhi, India"
+  },
+  {
+    "id": "1796555465702",
+    "fullName": "Deepansh Arora",
+    "email": "deepansharora14@gmail.com",
+    "password": "$2b$10$HY/A.IWeix4egEY6B6.lTO3.lce6Hku5ZT3A0YhrC5bDqjFE/JIfi",
+    "phoneNumber": "9870342919",
+    "address": "New Delhi, Delhi, India"
+  },
+  {
+    "id": "1796556733761",
+    "fullName": "Deepansh Arora",
+    "email": "deepansh@eg.com",
+    "password": "$2b$10$e5q5BFG/MIWH63fwSzKXg.smfHuDCq2G8FT/AnXnQL7CgNI2RnvQy",
+    "phoneNumber": "+919870342",
+    "address": "C-51/Z-4, C-Block, Dilshad Garden, New Delhi, Delhi-110095"
+  },
+  {
+    "id": "1796557020240",
+    "fullName": "Deepansh Arora",
+    "email": "deepansh@eg1.com",
+    "password": "$2b$10$fjenCNjjDP6QwRfLwv8l5e/txkszlLUAA82Ss6YqsdopeKlL8FfL.",
+    "phoneNumber": "9229101921",
+    "address": "C-51/Z-4, C-Block, Dilshad Garden, New Delhi, Delhi-110095"
+  },
+  {
+    "id": "1796564136930",
+    "fullName": "test user 123",
+    "email": "test123@eg.com",
+    "password": "$2b$10$ufmuAFf602DoSZeYX2EKWOOMLZv31N7cMWRMu3U6mlk6LBqkIcBSe",
+    "phoneNumber": "9123498765",
+    "address": "Mumbai, India"
   }
 ]

@@ -8,74 +8,57 @@ import { Product } from "../types/product";
 
 type CartItem = Pick<OrderItem, "productId" | "quantity">;
 
+
 export const createOrder = async (req: Request, res: Response) => {
     try {
         const ordersFilePath = path.join(__dirname, "../data/orders.json");
-        const data = await readFile(ordersFilePath, "utf-8");
-        const orders: Order[] = JSON.parse(data);
-
         const productsFilePath = path.join(__dirname, "../data/products.json");
+
+        const ordersData = await readFile(ordersFilePath, "utf-8");
+        const orders: Order[] = JSON.parse(ordersData);
+
         const productsData = await readFile(productsFilePath, "utf-8");
         const products: Product[] = JSON.parse(productsData);
 
         const { items, deliveryAddress } = req.body;
 
-        if (typeof deliveryAddress !== "string" || !deliveryAddress.trim()) {
-            return res.status(400).json({
-                message: "Delivery address is required!"
-            });
-        }
-
         const userId = req.userId;
 
         if (!Array.isArray(items) || items.length === 0) {
             return res.status(400).json({
-                message: "Cart is empty or invalid"
+                message: "Your cart is empty. Please add products before checkout."
             });
         }
 
-        const cartItems = items as CartItem[];
-
-        // prevent duplicate product IDs
-        const productIds = cartItems.map(item => item.productId);
-
-        if (new Set(productIds).size !== productIds.length) {
+        if (new Set(items.map((item: CartItem) => item.productId)).size !== items.length) {
             return res.status(400).json({
-                message: "Duplicate products are not allowed"
+                message: "Your cart contains duplicate products. Please review your cart."
             });
         }
 
         let totalAmount = 0;
 
-        // validating products, quantities and stock
-        for (const item of cartItems) {
+        for (const item of items as CartItem[]) {
             const product = products.find(
                 p => p.id === item.productId
             );
 
             if (!product) {
                 return res.status(404).json({
-                    message: "Product not found!"
-                });
-            }
-
-            if (!Number.isInteger(item.quantity) || item.quantity <= 0) {
-                return res.status(400).json({
-                    message: "Invalid product quantity"
+                    message: `A product in your cart (ID: ${item.productId}) is no longer available. Please remove it and try again.`
                 });
             }
 
             if (item.quantity > product.stock) {
                 return res.status(400).json({
-                    message: "Product stock is less than desired quantity"
+                    message: `Only ${product.stock} units of "${product.name}" are currently available. Please update your cart quantity.`
                 });
             }
 
             totalAmount += product.price * item.quantity;
         }
 
-        // preparing order items using backend product data
-        const orderItems = cartItems.map(item => {
+        const orderItems = (items as CartItem[]).map(item => {
             const product = products.find(
                 p => p.id === item.productId
             )!;
@@ -88,7 +71,6 @@ export const createOrder = async (req: Request, res: Response) => {
             };
         });
 
-        // creating the order
         const orderObject: Order = {
             id: Date.now().toString(),
             userId: userId!,
@@ -99,8 +81,8 @@ export const createOrder = async (req: Request, res: Response) => {
             createdAt: new Date().toISOString()
         };
 
-        // deducting the stock after successful validation
-        for (const item of cartItems) {
+        // Update stock after all validations pass
+        for (const item of items as CartItem[]) {
             const product = products.find(
                 p => p.id === item.productId
             )!;
@@ -108,36 +90,33 @@ export const createOrder = async (req: Request, res: Response) => {
             product.stock -= item.quantity;
         }
 
-        // adding the order to orders array
-        orders.push(orderObject);
+        // Save the updated order and product data
+        await writeFile(
+            ordersFilePath,
+            JSON.stringify([...orders, orderObject], null, 2),
+            "utf-8"
+        );
 
-        // savind the updated product stock
         await writeFile(
             productsFilePath,
             JSON.stringify(products, null, 2),
             "utf-8"
         );
 
-        // saving the new order
-        await writeFile(
-            ordersFilePath,
-            JSON.stringify(orders, null, 2),
-            "utf-8"
-        );
-
         return res.status(201).json({
-            message: "Order placed successfully!",
+            message: "Your order has been placed successfully!",
             order: orderObject
         });
-    }
-    catch (error) {
+
+    } catch (error) {
         console.error(error);
 
         return res.status(500).json({
-            message: "Internal Server Error!"
+            message: "We couldn't process your order right now. Please try again later."
         });
     }
 };
+
 
 
 export const getUserOrders = async (req : Request, res : Response) => {
