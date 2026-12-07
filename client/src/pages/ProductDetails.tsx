@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { type Product } from "../types/product";
 import API_URL from "../services/api";
-import { useAppDispatch } from "../features/hooks";
+import { useAppDispatch, useAppSelector } from "../features/hooks";
 import { addToCart } from "../features/cart/cartSlice";
 import { useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
@@ -13,6 +13,11 @@ export default function ProductDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const dispatch = useAppDispatch();
+    const cartItems = useAppSelector((state) => state.cart.items);
+    const cartQuantity = cartItems.find(
+        (item) => item.product.id === product?.id
+    )?.quantity ?? 0;
+    const remainingStock = product ? product.stock-cartQuantity : 0;
     const { isAuthenticated } = useAuth();
     const navigate = useNavigate();
     const handleAddToCart = () => {
@@ -116,24 +121,33 @@ export default function ProductDetails() {
                         </div>
 
                         <p className={`mb-7 text-sm font-semibold ${
-                            product.stock > 0
+                            remainingStock > 0
                                 ? "text-green-700"
                                 : "text-red-600"
                         }`}>
-                            {product.stock > 0
-                                ? `${product.stock} units available`
+                            {remainingStock > 0
+                                ? `${remainingStock} units available`
                                 : "Out of Stock"}
                         </p>
 
                         <button
                             onClick={handleAddToCart}
-                            disabled={product.stock <= 0}
+                            disabled={remainingStock <= 0}
                             className="w-full rounded-xl bg-green-700 px-6 py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-auto"
                         >
-                            {product.stock <= 0
+                            {remainingStock <= 0
                                 ? "Out of Stock"
                                 : "Add to Cart"}
                         </button>
+
+                        {cartQuantity > 0 && (
+                            <button
+                                onClick={() => navigate("/cart")}
+                                className="w-full rounded-xl bg-green-700 px-6 py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-400 sm:w-auto mt-10"
+                            > 
+                                Proceed to Cart
+                            </button>
+                        )}
 
                     </div>
                 </div>

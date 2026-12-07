@@ -9,7 +9,9 @@ export default function Checkout() {
     const items = useAppSelector((state) => state.cart.items);
     const dispatch = useAppDispatch();
     const { user, token } = useAuth();
-    const [deliveryAddress, setDeliveryAddress] = useState(user?.address || "");
+    const [houseStreet, setHouseStreet] = useState(user?.address || "");
+    const [cityState, setCityState] = useState("");
+    const [pincode, setPincode] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [order, setOrder] = useState<Order | null>(null);
@@ -83,7 +85,7 @@ export default function Checkout() {
                         productId: item.product.id,
                         quantity: item.quantity
                     })),
-                    deliveryAddress
+                    deliveryAddress : `${houseStreet.trim()}, ${cityState.trim()} - ${pincode}`
                 })
             });
             const data = await response.json();
@@ -115,21 +117,68 @@ export default function Checkout() {
                     <h2 className="mb-6 text-xl font-bold text-gray-900">
                         Delivery Information
                     </h2>
-                    <label
-                        htmlFor="deliveryAddress"
-                        className="mb-2 block text-sm font-semibold text-gray-700"
-                    >
-                        Delivery Address
-                    </label>
-                    <textarea
-                        id="deliveryAddress"
-                        value={deliveryAddress}
-                        onChange={(e) => setDeliveryAddress(e.target.value)}
-                        required
-                        rows={5}
-                        placeholder="Enter your complete delivery address..."
-                        className="w-full resize-y rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-                    />
+                    <div className="space-y-5">
+                        <div>
+                            <label
+                                htmlFor="houseStreet"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                House / Flat No. & Street Address
+                            </label>
+                            <input
+                                id="houseStreet"
+                                type="text"
+                                value={houseStreet}
+                                onChange={(e) => setHouseStreet(e.target.value)}
+                                required
+                                maxLength={150}
+                                placeholder="e.g. Flat 204, 12 Park Street"
+                                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="cityState"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                City & State
+                            </label>
+                            <input
+                                id="cityState"
+                                type="text"
+                                value={cityState}
+                                onChange={(e) => setCityState(e.target.value)}
+                                required
+                                maxLength={80}
+                                placeholder="e.g. New Delhi, Delhi"
+                                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="pincode"
+                                className="mb-2 block text-sm font-semibold text-gray-700"
+                            >
+                                PIN Code
+                            </label>
+                            <input
+                                id="pincode"
+                                type="text"
+                                inputMode="numeric"
+                                value={pincode}
+                                onChange={(e) =>
+                                    setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                                }
+                                required
+                                pattern="[0-9]{6}"
+                                title="Please enter a valid 6-digit PIN code"
+                                placeholder="e.g. 110001"
+                                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                            />
+                        </div>
+                    </div>
                     {error && (
                         <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-600">
                             {error}

@@ -15,6 +15,7 @@ export default function Products() {
     const [category, setCategory] = useState("");
     const [minPrice, setMinPrice] = useState("");
     const [maxPrice, setMaxPrice] = useState("");
+    const [sortBy, setSortBy] = useState("default");
 
     // Debouncing search by 300ms
     useEffect(() => {
@@ -69,6 +70,20 @@ export default function Products() {
         fetchProducts();
     }, [debouncedSearch, category, minPrice, maxPrice]);
 
+
+    const sortedProducts = [...products].sort((a,b) => {
+        switch(sortBy){
+            case "price-asc":
+                return a.price - b.price;
+            case "price-desc":
+                return b.price - a.price;
+            case "rating-desc":
+                return b.rating-a.rating;
+            default:
+                return 0;
+        }
+    })
+
     const inputClass =
         "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100";
 
@@ -91,7 +106,7 @@ export default function Products() {
             </div>
 
             {/* Filters */}
-            <div className="mb-10 grid grid-cols-1 gap-4 rounded-2xl border border-green-100 bg-green-50 p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mb-10 grid grid-cols-1 gap-4 rounded-2xl border border-green-100 bg-green-50 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
 
                 <input
                     type="text"
@@ -111,7 +126,8 @@ export default function Products() {
                     <option value="Footwear">Footwear</option>
                     <option value="Accessories">Accessories</option>
                     <option value="Bags">Bags</option>
-                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Electronics">Electronics</option>
                 </select>
 
                 <input
@@ -131,6 +147,19 @@ export default function Products() {
                     onChange={(e) => setMaxPrice(e.target.value)}
                     className={inputClass}
                 />
+
+                <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className={inputClass}
+                >
+                    <option value="default">Sort By : Default</option>
+                    <option value="price-asc">Price : Low to High</option>
+                    <option value="price-desc">Price : High to Low</option>
+                    <option value="rating-desc">Rating : High to Low</option>
+                </select>
+
+
             </div>
 
             {/* Products Heading */}
@@ -161,7 +190,7 @@ export default function Products() {
                 </p>
             ) : (
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 pl-5">
-                    {products.map((product) => (
+                    {sortedProducts.map((product) => (
                         <ProductCard key={product.id} product={product} />
                     ))}
                 </div>

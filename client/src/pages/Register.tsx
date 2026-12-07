@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 import API_URL from "../services/api";
-import { Link } from "react-router";
-
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 type FieldErrors = {
     fullName?: string;
     email?: string;
@@ -12,6 +11,8 @@ type FieldErrors = {
 };
 
 export default function Register() {
+    const navigate = useNavigate();
+    const { login } = useAuth();
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -66,15 +67,32 @@ export default function Register() {
                 return;
             }
 
-            setMessage(data.message || "Registration Successful!");
-
-            setFormData({
-                fullName: "",
-                email: "",
-                password: "",
-                phoneNumber: "",
-                address: ""
+            // automatically logging in the newly registered user
+            const loginResponse = await fetch(`${API_URL}/auth/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: formData.email,
+                    password: formData.password
+                })
             });
+
+            const loginData = await loginResponse.json();
+
+            if (!loginResponse.ok) {
+                throw new Error(
+                    loginData.message ||
+                    "Account created, but automatic login failed. Please log in."
+                );
+            }
+
+            // storing authentication details
+            login(loginData.token, loginData.user);
+
+            
+            navigate("/products");
 
         } catch (error) {
             setError(

@@ -36,7 +36,7 @@ export default function Login() {
                 throw new Error(data.message || "Login Failed!");
             }
             login(data.token, data.user);
-            navigate("/profile");
+            navigate("/products");
 
             setFormData({
                 email: "",

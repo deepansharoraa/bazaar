@@ -1,5 +1,5 @@
 import { createContext, useEffect, useContext, useState, type ReactNode } from "react";
-
+import { setCartOwner } from "../features/store";
 import { type User } from "../types/user";
 import API_URL from "../services/api";
 
@@ -19,6 +19,8 @@ interface Props {
 }
 
 export function AuthProvider( {children} : Props){
+
+    
 
     const [user, setUser] = useState<User | null>(null);
 
@@ -47,9 +49,12 @@ export function AuthProvider( {children} : Props){
                 }
 
                 const data = await response.json();
+
+                setCartOwner(data.user.id);
                 setUser(data.user);
             }
             catch {
+                setCartOwner(null);
                 setToken(null);
                 setUser(null);
                 localStorage.removeItem("token");
@@ -69,12 +74,14 @@ export function AuthProvider( {children} : Props){
     const isAuthenticated = Boolean(token && user);
 
     const login = (token : string, user : User) => {
+        setCartOwner(user.id);
         setToken(token);
         setUser(user);
         localStorage.setItem("token", token);
     }
 
     const logout = () => {
+        setCartOwner(null);
         setToken(null);
         setUser(null);
         localStorage.removeItem("token");

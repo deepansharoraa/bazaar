@@ -54,5 +54,29 @@
     "password": "$2b$10$ufmuAFf602DoSZeYX2EKWOOMLZv31N7cMWRMu3U6mlk6LBqkIcBSe",
     "phoneNumber": "9123498765",
     "address": "Mumbai, India"
+  },
+  {
+    "id": "1796625225466",
+    "fullName": "Vaibhav Arora",
+    "email": "vaibhav@gmail.com",
+    "password": "$2b$10$z0L1q6rH59ht6kyTY03s4uG8ZBGm1kWxQllZ2XcghLI5wU9ONTahi",
+    "phoneNumber": "9205919194",
+    "address": "New Delhi, India"
+  },
+  {
+    "id": "1796625781429",
+    "fullName": "Dinesh Arora",
+    "email": "dinesh@gmail.com",
+    "password": "$2b$10$fWSYxYW2jBwPsjoicz.ll.1xlhWh7koHTYtRVqnzNO6M.lv6EpCl6",
+    "phoneNumber": "9910373639",
+    "address": "New Delhi, India"
+  },
+  {
+    "id": "1796627032126",
+    "fullName": "Nandini Arora",
+    "email": "nandini@gmail.com",
+    "password": "$2b$10$jUfN3LqtUla26X..0xOEqOYe/ugar2Ndt5EN2dJgRSf8Di99PN1CO",
+    "phoneNumber": "8800675799",
+    "address": "New Delhi, Delhi, India"
   }
 ]

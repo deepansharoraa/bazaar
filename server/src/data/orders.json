@@ -128,5 +128,37 @@
     "deliveryAddress": "Mumbai, India",
     "status": "Placed",
     "createdAt": "2026-12-06T13:36:01.025Z"
+  },
+  {
+    "id": "1796625808958",
+    "userId": "1796625781429",
+    "items": [
+      {
+        "productId": "23",
+        "productName": "Laptop",
+        "price": 54999,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 54999,
+    "deliveryAddress": "New Delhi, India",
+    "status": "Placed",
+    "createdAt": "2026-12-07T06:43:28.958Z"
+  },
+  {
+    "id": "1796626276482",
+    "userId": "1796625781429",
+    "items": [
+      {
+        "productId": "23",
+        "productName": "Laptop",
+        "price": 54999,
+        "quantity": 2
+      }
+    ],
+    "totalAmount": 109998,
+    "deliveryAddress": "New Delhi, India",
+    "status": "Placed",
+    "createdAt": "2026-12-07T06:51:16.482Z"
   }
 ]
