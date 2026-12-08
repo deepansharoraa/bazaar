@@ -5,7 +5,9 @@ import API_URL from "../services/api";
 import { clearCart } from "../features/cart/cartSlice";
 import { type Order } from "../types/order";
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
 export default function Checkout() {
+    const navigate = useNavigate();
     const items = useAppSelector((state) => state.cart.items);
     const dispatch = useAppDispatch();
     const { user, token } = useAuth();
@@ -19,13 +21,16 @@ export default function Checkout() {
         (total, item) => total + item.product.price * item.quantity,
         0
     );
+    
     if (order) {
         return (
-            <div className="flex min-h-[60vh] items-center justify-center py-10">
+            <div className="flex min-h-[60vh] items-center justify-center px-4 py-10">
                 <div className="w-full max-w-xl rounded-2xl border border-green-200 bg-white p-8 text-center shadow-sm">
+
                     <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl text-green-700">
                         ✓
                     </div>
+
                     <h2 className="mb-3 text-2xl font-extrabold text-green-800">
                         Order Placed Successfully!
                     </h2>
@@ -33,24 +38,50 @@ export default function Checkout() {
                     <p className="mb-6 text-gray-500">
                         Thank you for shopping with Bazaar.
                     </p>
+
                     <div className="space-y-3 rounded-xl bg-green-50 p-5 text-left">
                         <p className="text-sm text-gray-600">
                             Order ID: <span className="font-semibold text-gray-900">{order.id}</span>
                         </p>
+
                         <p className="text-sm text-gray-600">
-                            Total: <span className="font-bold text-green-800">₹{order.totalAmount.toLocaleString("en-IN")}</span>
+                            Total: <span className="font-bold text-green-800">
+                                ₹{order.totalAmount.toLocaleString("en-IN")}
+                            </span>
                         </p>
+
                         <p className="text-sm text-gray-600">
-                            Delivery Address: <span className="font-semibold text-gray-900">{order.deliveryAddress}</span>
+                            Delivery Address: <span className="font-semibold text-gray-900">
+                                {order.deliveryAddress}
+                            </span>
                         </p>
+
                         <p className="text-sm text-gray-600">
-                            Status: <span className="font-semibold text-green-700">{order.status}</span>
+                            Status: <span className="font-semibold text-green-700">
+                                {order.status}
+                            </span>
                         </p>
                     </div>
+
+                    <button
+                        onClick={() => navigate("/products")}
+                        className="mt-7 w-full rounded-xl bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                    >
+                        Continue Shopping →
+                    </button>
+
+                    <button
+                        onClick={() => navigate("/profile")}
+                        className="mt-3 w-full rounded-xl border border-green-200 px-6 py-3 font-semibold text-green-800 transition hover:bg-green-50"
+                    >
+                        View My Orders
+                    </button>
+
                 </div>
             </div>
         );
     }
+
     if (items.length === 0) {
         return (
             <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
@@ -219,6 +250,7 @@ export default function Checkout() {
                             ₹{totalAmount.toLocaleString("en-IN")}
                         </span>
                     </div>
+                    
                 </div>
             </div>
         </div>
